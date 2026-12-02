@@ -329,6 +329,23 @@ FROM usuario
 WHERE perfil = 'DESENVOLVEDOR'
 ORDER BY nome ASC;
 
+-- questão 3
+SELECT 
+    aplicativo.nome AS nome_aplicativo,
+    aplicativo.categoria,
+    usuario.nome AS nome_usuario
+FROM aplicativo
+INNER JOIN usuario
+    ON aplicativo.fk_usuario = usuario.id_usuario
+WHERE usuario.nome = 'Carlos Silva'
+ORDER BY aplicativo.nome ASC;
+
+
+
+
+
+
+
 
 
 
