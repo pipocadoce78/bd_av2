@@ -323,7 +323,7 @@ SELECT * FROM diagnostico_compatibilidade;
 -- 10. Testar tabela sessao_usuario
 SELECT * FROM sessao_usuario;
 
---1
+-- questão 1
 SELECT nome, email, perfil
 FROM usuario
 WHERE perfil = 'DESENVOLVEDOR'
@@ -340,7 +340,17 @@ INNER JOIN usuario
 WHERE usuario.nome = 'Carlos Silva'
 ORDER BY aplicativo.nome ASC;
 
-
+-- questão 6
+SELECT
+    usuario.nome AS nome_usuario,
+    notificacao.titulo,
+    notificacao.mensagem
+FROM notificacao
+INNER JOIN usuario
+    ON notificacao.fk_usuario = usuario.id_usuario
+WHERE notificacao.lida = FALSE
+ORDER BY notificacao.titulo ASC
+LIMIT 3;
 
 
 
